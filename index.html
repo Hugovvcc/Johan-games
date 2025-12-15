@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Johan Game</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+<style>
+:root {
+  --pink:#ffe6f2;
+  --pink2:#ffb6dc;
+  --bg:#fff8fb;
+}
+
+body {
+  margin:0;
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color:#333;
+}
+
+.screen {
+  display:none;
+  padding:20px;
+}
+
+.active { display:block; }
+
+button {
+  width:100%;
+  padding:14px;
+  margin:8px 0;
+  border:none;
+  border-radius:16px;
+  background: var(--pink2);
+  font-size:16px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOADING -->
+<div id="loading" class="screen active">
+  <h1>💗 Johan Game</h1>
+  <p>Загрузка...</p>
+</div>
+
+<!-- LOBBY -->
+<div id="lobby" class="screen">
+  <h2>🎮 Лобби</h2>
+
+  <p>Баланс: <b><span id="balance">100</span> TON (demo)</b></p>
+
+  <button onclick="openScreen('mines')">💣 Mines</button>
+  <button onclick="openScreen('blinko')">⚪ Blinko</button>
+  <button onclick="openScreen('ball')">🔴 Ball Escape</button>
+
+  <button onclick="alert('Профиль (demo)')">👤 Профиль</button>
+</div>
+
+<!-- SCREENS -->
+<div id="mines" class="screen">
+  <h2>Mines (demo)</h2>
+  <button onclick="back()">⬅ Назад</button>
+</div>
+
+<div id="blinko" class="screen">
+  <h2>Blinko (demo)</h2>
+  <button onclick="back()">⬅ Назад</button>
+</div>
+
+<div id="ball" class="screen">
+  <h2>Ball Escape (demo)</h2>
+  <button onclick="back()">⬅ Назад</button>
+</div>
+
+<script>
+const tg = Telegram.WebApp;
+tg.ready();
+
+let balance = 100;
+
+setTimeout(() => {
+  show('lobby');
+}, 1200);
+
+function show(id) {
+  document.querySelectorAll('.screen')
+    .forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function openScreen(name) { show(name); }
+function back() { show('lobby'); }
+
+document.getElementById('balance').innerText = balance;
+</script>
+
+</body>
+</html>
